@@ -332,11 +332,15 @@ options: {
 
 	The data type of the option.
 
-	**Allowed Values:** `string` (default), `number`, `boolean`, `array`
+	**Allowed Values:** `string` (default), `number`, `boolean`, `array`, `object`
 
 - `label` _string_
 
 	The human-readable label of the option that will be displayed to the user.
+
+- `sublabel` _string_
+
+	Smaller hint text displayed immediately below the main label.
 
 - `default`
 
@@ -348,7 +352,7 @@ options: {
 
 	- when `type` is `string`:
 
-	   	**Allowed Values:** `text` (default), `select`, `radio`
+	   	**Allowed Values:** `text` (default), `select`, `radio`, `color`
 
 	- when `type` is `number`:
 
@@ -356,11 +360,34 @@ options: {
 
 	- when `type` is `array`:
 
-	   	**Allowed Values:** `text` (default), `color`, `colors`
+	   	**Allowed Values:** `text` (default), `colors`
+
+	- when `type` is `object`:
+
+	   	**Allowed Values:** `color_application`, `color_collection`
 
 - `placeholder` _string_
 
 	For `display` values that support it, an example value or explanation to give the user a hint about what to type.
+
+- `required` _boolean_
+
+    If true, the user must provide a value for this option in the UI.
+
+- `hidden` _function_
+
+    A function that receives the current `config` and returns `boolean`. Used to dynamically hide this option based on other settings.
+
+    **Example:**
+    ```js
+    hidden: function(config) {
+        return config.show_title === false;
+    }
+    ```
+
+- `info` _string_
+
+    An HTML string that will be displayed in a tooltip next to the label (question mark icon).
 
 ##### Display-specific properties
 
@@ -404,6 +431,17 @@ options: {
 - `step` _number_
 
 	When `display` is `range`, the amount each tick of the range slider represents.
+
+##### Color Configuration properties
+
+- `supports` _array_ of _strings_
+
+    When `display` is `color_application`, this limits the types of palettes the user can select.
+    **Allowed Values:** `discrete`, `continuous`
+
+- `color_application` _string_
+
+    When `display` is `color`, this property can be set to the ID of a `color_application` option. This links the single color picker to the collection selected in that application.
 
 ##### Organizing options
 
